@@ -10,17 +10,21 @@
 #include "planet.h"
 #include "spacecraft.h"
 #include "baseTypes.h"
+#include "ui.h"
 
 int main() {
 
     InitWindow(2300, 1300, "Gravity Assist Simulation");
     // InitWindow(1600, 900, "Gravity Assist Simulation");
 
-    // waiting for initializatipn of window
+    // waiting for initialization of window
     WaitTime(1);
 
+    float screenWidth = float(GetScreenWidth());
+    float screenHeight = float(GetScreenHeight());
+
     float nUnitsWidth = 500.0f;
-    float nUnitsHeight = nUnitsWidth * (float(GetScreenHeight()) / float(GetScreenWidth()));
+    float nUnitsHeight = nUnitsWidth * (screenHeight / screenWidth);
 
     float timeMultiplier = 2500.0f; // time speed: n seconds faster
 
@@ -52,38 +56,46 @@ int main() {
         // rendering
         switch (simulationState)
         {
-        case SimulationState::InitSettingWindow:
-        {
-            BeginDrawing();
-            ClearBackground(BLACK);
-
-            GuiSetStyle(DEFAULT, TEXT_SIZE, 60);
-            GuiPanel(Rectangle{ 500, 50, 1280, 1200 }, NULL);
-            GuiLabel(Rectangle{ 600, 100, 1400, 30 }, "Welcome In The Gravity Assist Simulation!");
-
-            if (GuiButton(Rectangle{ 600, 600, 800, 70 }, "Start Simulation"))
+            case SimulationState::InitSettingWindow:
             {
-                // setting simulation values
-                planet = std::make_unique<Planet>("Jupiter", Vector2{ -400.0f, 0.0f }, &nUnitsWidth, &nUnitsHeight, &timeMultiplier);
-                spacecraft = std::make_unique<Spacecraft>(Vector2{ -500.0f, -200.0f }, 15.0f, 90.0f, &nUnitsWidth, &nUnitsHeight, &timeMultiplier, BLUE, planet.get());
+                BeginDrawing();
+                ClearBackground(BLACK);
 
-                // starting simulation
-                simulationState = SimulationState::Simulation;
-            }
+                GuiSetStyle(DEFAULT, TEXT_SIZE, 60);
 
-            EndDrawing();
-        } break;
+                // drawing main menu
+                MenuAction action = DrawMainMenu(screenWidth, screenHeight);
 
-        case SimulationState::Simulation:
-        {
-            BeginDrawing();
-            ClearBackground(BLACK);
+                // performing main menu button actions
+                switch (action)
+                {
+                    case MenuAction::StartSimulation:
+                    {
+                        // setting simulation values
+                        planet = std::make_unique<Planet>("Jupiter", Vector2{ -400.0f, 0.0f }, &nUnitsWidth, &nUnitsHeight, &timeMultiplier);
+                        spacecraft = std::make_unique<Spacecraft>(Vector2{ -500.0f, -200.0f }, 15.0f, 90.0f, &nUnitsWidth, &nUnitsHeight, &timeMultiplier, BLUE, planet.get());
 
-            planet->Render();
-            spacecraft->Render();
+                        // starting simulation
+                        simulationState = SimulationState::Simulation;
+                    } break;
 
-            EndDrawing();
-        } break;
+                    case MenuAction::None:
+                        break;
+                }
+
+                EndDrawing();
+            } break;
+
+            case SimulationState::Simulation:
+            {
+                BeginDrawing();
+                ClearBackground(BLACK);
+
+                planet->Render();
+                spacecraft->Render();
+
+                EndDrawing();
+            } break;
         }
     }
 

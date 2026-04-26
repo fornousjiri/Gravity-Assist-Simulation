@@ -133,6 +133,7 @@
     <ClCompile Include="planetDatabase.cpp" />
     <ClCompile Include="simulation.cpp" />
     <ClCompile Include="spacecraft.cpp" />
+    <ClCompile Include="ui.cpp" />
     <ClCompile Include="units.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -142,6 +143,7 @@
     <ClInclude Include="planetDatabase.h" />
     <ClInclude Include="raygui.h" />
     <ClInclude Include="spacecraft.h" />
+    <ClInclude Include="ui.h" />
     <ClInclude Include="units.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

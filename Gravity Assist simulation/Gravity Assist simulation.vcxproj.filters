@@ -21,6 +21,9 @@
     <ClCompile Include="spacecraft.cpp">
       <Filter>src/</Filter>
     </ClCompile>
+    <ClCompile Include="ui.cpp">
+      <Filter>src/</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="planet.h">
@@ -40,6 +43,9 @@
     </ClInclude>
     <ClInclude Include="raygui.h" />
     <ClInclude Include="baseTypes.h">
+      <Filter>src/</Filter>
+    </ClInclude>
+    <ClInclude Include="ui.h">
       <Filter>src/</Filter>
     </ClInclude>
   </ItemGroup>
