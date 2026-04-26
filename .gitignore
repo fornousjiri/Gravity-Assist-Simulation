@@ -1,65 +1,64 @@
 # =========================
-# VS Code
+# Visual Studio
 # =========================
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
+.vs/
+*.VC.db
+*.VC.opendb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
 
 # =========================
-# OS junk
+# Build results
 # =========================
-.DS_Store
-Thumbs.db
-
-# =========================
-# Build folders
-# =========================
+Debug/
+Release/
+x64/
+x86/
 build/
 bin/
 out/
-Debug/
-Release/
 
 # =========================
-# CMake
+# CMake (if used)
 # =========================
 CMakeFiles/
 CMakeCache.txt
 cmake-build-*/
 compile_commands.json
-Makefile
 
 # =========================
-# Compiled files
+# IntelliSense / PCH
 # =========================
-*.o
-*.obj
-*.exe
-*.out
-*.app
-*.dll
-*.so
-*.dylib
+ipch/
+*.ipch
 
 # =========================
-# Logs / temp
+# Logs
 # =========================
 *.log
+
+# =========================
+# Temporary files
+# =========================
 *.tmp
 *.temp
 
 # =========================
-# Debugging
+# Compiled binaries
 # =========================
+*.exe
+*.dll
+*.lib
+*.obj
 *.pdb
 
 # =========================
-# Libraries (optional)
+# OS files
 # =========================
-*.lib
-*.a
+.DS_Store
+Thumbs.db
 
 # =========================
 # Environment
