@@ -3,6 +3,7 @@
 #include "raylib.h"
 
 #include "planet.h"
+#include "baseTypes.h"
 
 class Spacecraft
 {
@@ -20,6 +21,8 @@ public:
 
 private:
 
+	// values
+
 	Vector2 velocity;
 	Vector2 worldLocation;
 
@@ -31,5 +34,9 @@ private:
 	float* timeMultiplierPtr;
 
 	Planet* planetPtr;
+
+	// methods
+
+	TrianglePoints GetSpacecraftShapeTrianglePoints(float height) const;
 
 };

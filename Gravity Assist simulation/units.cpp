@@ -19,6 +19,15 @@ Vector2 toPixelsV(Vector2 units, float nUnitsWidth, float nUnitsHeight)
 	};
 }
 
+Vector2 fromPixelstoUnitsV(Vector2 pixels, float nUnitsWidth, float nUnitsHeight)
+{
+	return
+	{
+		((pixels.x - (GetScreenWidth() / 2)) / (GetScreenWidth() / 2)) * (nUnitsWidth) / 2,
+		( -(pixels.y - (GetScreenHeight() / 2)) / (GetScreenHeight() / 2)) * (nUnitsHeight) / 2
+	};
+}
+
 float toPixelsS(float units, float nUnitsWidth)
 {
 	return (GetScreenWidth() * units) / (2 * nUnitsWidth);

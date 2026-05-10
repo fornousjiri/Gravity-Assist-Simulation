@@ -7,5 +7,7 @@ struct PlanetData
 	float radius; // in kilometers
 	float orbitalVelocity; // in km/s
 	Color Color;
-	//...
+
+	// default sim parameters
+	float timeMultiplier;
 };
